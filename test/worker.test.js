@@ -21,3 +21,6 @@ test('www redirect preserves path and query',async()=>{const r=await worker.fetc
 test('unknown API routes return 404',async()=>{assert.equal((await worker.fetch(new Request('https://vinitasher.com/api/missing'),{})).status,404);});
 
 test('legacy pages remain reachable without affecting the portfolio',async()=>{const r=await worker.fetch(new Request('https://vinitasher.com/middlefield/?test=1'),{});assert.equal(r.status,302);assert.equal(r.headers.get('Location'),'https://vinitasher-github-io.pages.dev/middlefield/?test=1');});
+
+test('reads an OpenAI-compatible completion from Workers AI',async()=>{const e=env();e.AI.run=async()=>({choices:[{message:{role:'assistant',content:'  Try Open Empires at https://openempires.win.  '}}]});const r=await chat(request({message:'Where can I try Open Empires?'}),e);assert.equal(r.status,200);assert.deepEqual(await r.json(),{answer:'Try Open Empires at https://openempires.win.'});});
+test('does not return an empty AI completion as a successful answer',async()=>{const e=env();e.AI.run=async()=>({choices:[{message:{content:''}}]});assert.equal((await chat(request({message:'Hello'}),e)).status,503);});

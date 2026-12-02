@@ -25,3 +25,6 @@
 @media print{.project-preview,.project-visit,.project-extras{display:none}.showcase-card .project-content{padding:12px}.showcase-card h3{font-size:14px}.showcase-card .project-description{font-size:10px;line-height:1.4;margin:0 0 7px}.showcase-card .project-note,.showcase-card .project-category{font-size:8px;margin:0 0 5px}.project-domain{font-size:8px;margin-top:2px}.showcase-grid{grid-template-columns:repeat(3,1fr)}}
 
 .projects-section .section-heading>p{font-size:1rem}
+
+/* Keep the decorative hero orbit inside the page at tablet widths. */
+.hero{overflow:clip}

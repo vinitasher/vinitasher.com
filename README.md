@@ -34,7 +34,7 @@ The pinned Wrangler version in `package-lock.json` is used by these scripts. `wr
 - `src/worker.js`: request validation, rate limits and Workers AI integration.
 - `public/privacy.html`: visitor data processing disclosure.
 
-No frontend secrets or separate model API key are needed. Workers AI is accessed through the `AI` binding and consumes the account's inference allowance; applicable usage charges depend on the account plan. Rate limits are five requests/minute/IP and thirty/minute/site per Cloudflare location, approximate rather than strict global cost caps. Maximum question length is 700 characters, request body 8 KB and output 220 tokens. Model: `@cf/meta/llama-3.1-8b-instruct-fp8`.
+No frontend secrets or separate model API key are needed. Workers AI is accessed through the `AI` binding and consumes the account's inference allowance; applicable usage charges depend on the account plan. Rate limits are five requests/minute/IP and thirty/minute/site per Cloudflare location, approximate rather than strict global cost caps. Maximum question length is 700 characters, request body 8 KB and output 220 tokens. Model: `@cf/ibm-granite/granite-4.0-h-micro`.
 
 The guide receives only the current question and curated public profile. No application chat database, transcript storage or analytics are configured. Sampled infrastructure logs/traces are enabled; application errors omit questions. Prompt instructions reduce unsupported claims but cannot guarantee every model answer is accurate.
 
