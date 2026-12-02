@@ -29,6 +29,7 @@ The pinned Wrangler version in `package-lock.json` is used by these scripts. `wr
 - `public/index.html`: portfolio content and structured metadata.
 - `public/style.css`: responsive layout, themes and print résumé.
 - `public/app.js`: theme, dialog and chat interactions.
+- `public/projects/`: local screenshots for the featured Open Empires, Decked, and OpenStrike cards. These are static previews, not live embeds. Refresh them when a project changes; keep the destination and description in `public/index.html` and the AI guide facts in `src/profile.js` aligned.
 - `src/profile.js`: public facts available to the AI guide. Keep employer-confidential details out.
 - `src/worker.js`: request validation, rate limits and Workers AI integration.
 - `public/privacy.html`: visitor data processing disclosure.
